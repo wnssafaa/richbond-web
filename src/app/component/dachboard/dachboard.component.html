@@ -1,0 +1,980 @@
+<div class="header">
+  <img src="assets/logo.png" alt="Richbond Logo" class="logo" />
+  <div class="header-icons">
+    <mat-icon style="color: #0e6af4 !important">notifications_none</mat-icon>
+
+    <!-- Bouton de changement de langue -->
+    <button mat-button [matMenuTriggerFor]="languageMenu" class="lang-button">
+      <img
+        [src]="'assets/' + (currentLanguage === 'fr' ? 'OIP.webp' : 'usa.png')"
+        alt="Language"
+        class="lang-icon"
+      />
+      <span>{{ currentLanguage | uppercase }}</span>
+      <mat-icon>arrow_drop_down</mat-icon>
+    </button>
+
+    <mat-menu #languageMenu="matMenu">
+      <button mat-menu-item (click)="changeLanguage('fr')">
+        <img src="assets/OIP.webp" alt="Français" class="lang-option-icon" />
+        <span>FR</span>
+      </button>
+      <button mat-menu-item (click)="changeLanguage('en')">
+        <img src="assets/usa.png" alt="English" class="lang-option-icon" />
+        <span>EN</span>
+      </button>
+    </mat-menu>
+
+    <mat-icon style="color: #0e6af4 !important">settings</mat-icon>
+  </div>
+</div>
+<div class="container">
+  <div class="example-container">
+    <!-- ✅ SIDEBAR NAVIGATION -->
+    <div class="sidebar" [class.sidebar-collapsed]="!menuOpen">
+      <div class="user-profile" [class.user-profile-collapsed]="!menuOpen">
+        <!-- Image dynamique : avatarUrl ou imagePath -->
+        <img
+          [src]="avatarUrl"
+          alt="Avatar"
+          width="100"
+          height="100"
+          style="border-radius: 50%"
+        />
+        <div class="user-info" [class.user-info-hidden]="!menuOpen">
+          <strong>{{ username }}</strong>
+          <p>{{ role }}</p>
+
+          <!-- Logo de l'entreprise dans la section utilisateur -->
+        </div>
+      </div>
+
+      <mat-nav-list [class.nav-list-collapsed]="!menuOpen">
+        <a
+          mat-list-item
+          routerLink="/Dashbord"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('COMMON.DASHBOARD' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "COMMON.DASHBOARD" | translate
+          }}</span>
+        </a>
+
+   
+        <a
+          *ngIf="!isConsultant"
+          mat-list-item
+          routerLink="/login-history"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('LOGIN_HISTORY.TITLE' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>history</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "LOGIN_HISTORY.TITLE" | translate
+          }}</span>
+        </a>
+
+        <a
+          *ngIf="!isConsultant"
+          mat-list-item
+          routerLink="/users"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('DASHBOARD.ALL_USERS' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>group</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "DASHBOARD.ALL_USERS" | translate
+          }}</span>
+        </a>
+
+        <a
+          *ngIf="!isConsultant"
+          mat-list-item
+          routerLink="/merchendiseur"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('COMMON.MERCHANDISERS' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>storefront</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "COMMON.MERCHANDISERS" | translate
+          }}</span>
+        </a>
+
+        <a
+          *ngIf="!isConsultant"
+          mat-list-item
+          routerLink="/superviseur"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('COMMON.SUPERVISORS' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>supervisor_account</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "COMMON.SUPERVISORS" | translate
+          }}</span>
+        </a>
+
+        <a
+          *ngIf="!isConsultant"
+          mat-list-item
+          routerLink="/magasins"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('COMMON.STORES' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>store</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "COMMON.STORES" | translate
+          }}</span>
+        </a>
+
+        <a
+          *ngIf="!isConsultant"
+          mat-list-item
+          routerLink="/responsable-animateur"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? 'Responsables Animateurs' : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>animation</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">
+            Responsables Animateurs
+          </span>
+        </a>
+
+        <a
+          *ngIf="!isConsultant"
+          mat-list-item
+          routerLink="/planification"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('COMMON.PLANNING' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>event_note</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "COMMON.PLANNING" | translate
+          }}</span>
+        </a>
+
+       
+        <a
+          mat-list-item
+          routerLink="/gestion-visites"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('COMMON.VISIT' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>location_on</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "COMMON.VISIT" | translate
+          }}</span>
+        </a>
+
+        <a
+          *ngIf="!isConsultant"
+          mat-list-item
+          routerLink="/Produit"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('COMMON.PRODUCTS' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>inventory</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "COMMON.PRODUCTS" | translate
+          }}</span>
+        </a>
+
+        <a
+          *ngIf="!isConsultant"
+          mat-list-item
+          routerLink="/gestion-stock"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? 'Gestion de Stock' : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>warehouse</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen"
+            >Gestion de Stock</span
+          >
+        </a>
+
+        <a
+          mat-list-item
+          routerLink="/parametre"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('COMMON.SETTINGS' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>settings</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "COMMON.SETTINGS" | translate
+          }}</span>
+        </a>
+
+        <a
+          mat-list-item
+          routerLink="/help"
+          routerLinkActive="active-link"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('COMMON.HELP' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon>help_outline</mat-icon>
+          <span matListItemTitle [class.text-hidden]="!menuOpen">{{
+            "COMMON.HELP" | translate
+          }}</span>
+        </a>
+        <a
+          mat-list-item
+          (click)="openLogoutDialog()"
+          [class.nav-item-collapsed]="!menuOpen"
+          [matTooltip]="!menuOpen ? ('AUTH.LOGOUT' | translate) : ''"
+          matTooltipPosition="right"
+        >
+          <mat-icon matListItemIcon style="color: #ff0022">logout</mat-icon>
+          <span
+            matListItemTitle
+            style="color: #ff0022"
+            [class.text-hidden]="!menuOpen"
+            >{{ "AUTH.LOGOUT" | translate }}</span
+          >
+        </a>
+      </mat-nav-list>
+    </div>
+
+    <div class="content">
+      <div class="page-header">
+        <div class="page-header-left">
+          <button mat-icon-button (click)="toggleMenu()" class="menu-toggle">
+            <mat-icon *ngIf="!menuOpen" style="color: #333; margin-bottom: 15px"
+              >keyboard_arrow_left</mat-icon
+            >
+            <mat-icon *ngIf="menuOpen" style="color: #333; margin-bottom: 15px"
+              >keyboard_arrow_right</mat-icon
+            >
+          </button>
+          <h1>{{ "COMMON.DASHBOARD" | translate }}</h1>
+        </div>
+      </div>
+
+      <div class="filters-container">
+        <div
+          class="filters flex items-center p-3 bg-white rounded-lg shadow-sm"
+        >
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>{{ "PLANNING.FILTERS.MONTH" | translate }}</mat-label>
+            <mat-select
+              [(value)]="selectedMonth"
+              (selectionChange)="filterPlanificationsByMonth()"
+            >
+              <!-- <mat-option [value]="0">{{ 'PLANNING.FILTERS.ALL_MONTHS' | translate }}</mat-option> -->
+              <mat-option
+                *ngFor="let month of months; let i = index"
+                [value]="i"
+              >
+                {{ month | translate }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <span class="separator"></span>
+
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>{{ "PLANNING.FILTERS.STORE" | translate }}</mat-label>
+            <mat-select
+              panelClass="filter-select"
+              [(value)]="selectedMagasin"
+              (selectionChange)="filterByMagasin()"
+            >
+              <mat-option [value]="null">{{
+                "PLANNING.FILTERS.ALL_STORES" | translate
+              }}</mat-option>
+              <mat-option
+                *ngFor="let magasin of allMagasins"
+                [value]="magasin.id"
+              >
+                {{ magasin.nom }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <span class="separator"></span>
+
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>{{
+              "PLANNING.FILTERS.MERCHANDISER" | translate
+            }}</mat-label>
+            <mat-select
+              panelClass="filter-select"
+              [(value)]="selectedMerchandiseur"
+              (selectionChange)="filterMerchandiseurs()"
+            >
+              <mat-option [value]="null">{{
+                "PLANNING.FILTERS.ALL_MERCHANDISERS" | translate
+              }}</mat-option>
+              <mat-option
+                *ngFor="let merch of marchandiseurs"
+                [value]="merch.id"
+              >
+                {{ merch.nom }} {{ merch.prenom }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <button mat-icon-button class="custom-icon-button">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <mat-card class="stat-card">
+          <div class="text-content">
+            <mat-icon class="stat-icon">check_circle</mat-icon>
+            <span class="stat-label">{{
+              "DASHBOARD.TASKS_PLANNED" | translate
+            }}</span>
+            <h2>{{ totalPlanifiees }}</h2>
+          </div>
+        </mat-card>
+
+        <mat-card class="stat-card">
+          <div class="text-content">
+            <mat-icon class="stat-icon">check_circle</mat-icon>
+            <span class="stat-label">{{
+              "DASHBOARD.TASKS_DONE" | translate
+            }}</span>
+            <h2>{{ totalEffectuees }}</h2>
+          </div>
+        </mat-card>
+
+        <mat-card class="stat-card">
+          <div class="text-content">
+            <mat-icon class="stat-icon">check_circle</mat-icon>
+            <span class="stat-label">{{
+              "DASHBOARD.TASKS_LEFT" | translate
+            }}</span>
+            <h2>{{ totalRestantes }}</h2>
+          </div>
+        </mat-card>
+          <mat-card class="stat-card">
+          <div class="text-content">
+            <mat-icon class="stat-icon">check_circle</mat-icon>
+            <span class="stat-label">Utilisateurs Total</span>
+            <h2>  {{ kpiAppUsageData?.activeUsers || 0 }}</h2>
+          </div>
+        </mat-card>
+          <mat-card class="stat-card">
+          <div class="text-content">
+            <mat-icon class="stat-icon">check_circle</mat-icon>
+            <span class="stat-label">Utilisateurs Actifs</span>
+            <h2>{{ kpiAppUsageData?.activeUsers || 0 }}</h2>
+          </div>
+        </mat-card>
+      </div>
+
+      <!-- Section des graphiques -->
+      <div class="charts-container">
+        <div class="charts-grid">
+          <mat-card class="chart-card" (click)="goToPlabification()">
+            <mat-card-content>
+              <div class="calendar-header">
+                <h1 class="card-title">{{ "PLANNING.TITLE" | translate }}</h1>
+                <div class="calendar-filters">
+                  <mat-form-field
+                    appearance="outline"
+                    class="filter-select"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <mat-select
+                      [(ngModel)]="selectedMonth"
+                      (selectionChange)="onMonthChange()"
+                    >
+                      <mat-option
+                        *ngFor="let month of months; let i = index"
+                        [value]="i"
+                      >
+                        {{ month | translate }}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+
+                  <mat-form-field
+                    appearance="outline"
+                    class="filter-select"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <mat-select
+                      [(ngModel)]="selectedYear"
+                      (selectionChange)="onYearChange()"
+                    >
+                      <mat-option *ngFor="let year of years" [value]="year">{{
+                        year
+                      }}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <nz-calendar
+                [nzFullscreen]="false"
+                [nzDateFullCell]="dateCell"
+                [(nzValue)]="calendarDate"
+                (nzPanelChange)="onCalendarMonthChange($event)"
+                (nzSelectChange)="onValueChange($event)"
+                [nzCustomHeader]="customHeader"
+                [nzFullscreen]="false"
+                (click)="$event.stopPropagation()"
+              ></nz-calendar>
+
+              <ng-template #customHeader let-date></ng-template>
+              <ng-template #dateCell let-date>
+                <div class="day-cell" [ngClass]="getDayCellClass(date)">
+                  <span
+                    class="day-number"
+                    [class.has-events]="hasPlanif(date)"
+                    >{{ date.getDate() }}</span
+                  >
+                </div>
+              </ng-template>
+            </mat-card-content>
+
+            <div class="legend">
+              <div class="status-legend">
+                <span class="circle event-planned"></span>
+                {{ "PLANNING.LEGEND.PLANNED" | translate }}
+              </div>
+              <div class="status-legend">
+                <span class="circle event-in-progress"></span>
+                {{ "PLANNING.LEGEND.IN_PROGRESS" | translate }}
+              </div>
+              <div class="status-legend">
+                <span class="circle event-done"></span>
+                {{ "PLANNING.LEGEND.DONE" | translate }}
+              </div>
+              <div class="status-legend">
+                <span class="circle event-rescheduled"></span>
+                {{ "PLANNING.LEGEND.RESCHEDULED" | translate }}
+              </div>
+              <div class="status-legend">
+                <span class="circle event-not-done"></span>
+                {{ "PLANNING.LEGEND.NOT_DONE" | translate }}
+              </div>
+            </div>
+          </mat-card>
+
+          <!-- Graphique des planifications par statut -->
+          <mat-card class="chart-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>event_note</mat-icon>
+                {{ "DASHBOARD.PLANNING_BY_STATUS" | translate }}
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="chart-container">
+                <canvas id="planificationsChart"></canvas>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Section des KPIs côte à côte -->
+        <div class="charts-grid">
+          <!-- Graphique d'intégration des utilisateurs -->
+          <mat-card class="chart-card">
+            <mat-card-header>
+              <mat-card-title>
+                <mat-icon>trending_up</mat-icon>
+                Intégration des Utilisateurs par Mois
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="chart-container">
+                <canvas id="usersIntegrationChart"></canvas>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- KPI 2: Utilisation de l'App -->
+          <mat-card class="kpi-card">
+            <mat-card-header>
+              <mat-card-title>{{ "KPI.APP_USAGE" | translate }}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="chart-container">
+                <canvas id="kpiUsageChart"></canvas>
+              </div>
+              <div class="kpi-stats" *ngIf="kpiAppUsageData">
+                <div class="stat-item">
+                  <div class="stat-value">
+                    {{ kpiAppUsageData?.activeUsers || 0 }}/{{
+                      kpiAppUsageData?.totalUsers || 0
+                    }}
+                  </div>
+                  <div class="stat-label">Utilisateurs Actifs</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">
+                    {{ kpiAppUsageData?.dailyActiveUsers || 0 }}
+                  </div>
+                  <div class="stat-label">Actifs Aujourd'hui</div>
+                </div>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+        <!-- Section KPI -->
+        <div class="kpi-section">
+          <div class="kpi-header">
+            <h2 class="section-title">
+              <mat-icon>analytics</mat-icon>
+              {{ "KPI.TITLE" | translate }}
+              <span
+                class="data-mode-indicator"
+                [class.mock-mode]="kpiDataMode === 'mock'"
+              >
+                <mat-icon *ngIf="kpiDataMode === 'mock'">warning</mat-icon>
+                <span *ngIf="kpiDataMode === 'mock'">Mode Démo</span>
+                <mat-icon *ngIf="kpiDataMode === 'real'">check_circle</mat-icon>
+                <span *ngIf="kpiDataMode === 'real'">Données Réelles</span>
+              </span>
+            </h2>
+
+            <!-- Filtres KPI -->
+            <div class="kpi-filters">
+              <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Date de début</mat-label>
+                <input
+                  matInput
+                  type="date"
+                  [(ngModel)]="kpiFilters.dateRange.startDate"
+                  (change)="applyKpiFilters()"
+                />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Date de fin</mat-label>
+                <input
+                  matInput
+                  type="date"
+                  [(ngModel)]="kpiFilters.dateRange.endDate"
+                  (change)="applyKpiFilters()"
+                />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Région</mat-label>
+                <mat-select
+                  [(value)]="kpiFilters.region"
+                  (selectionChange)="applyKpiFilters()"
+                >
+                  <mat-option value="">Toutes les régions</mat-option>
+                  <mat-option value="Casablanca-Settat"
+                    >Casablanca-Settat</mat-option
+                  >
+                  <mat-option value="Rabat-Salé-Kénitra"
+                    >Rabat-Salé-Kénitra</mat-option
+                  >
+                  <mat-option value="Marrakech-Safi">Marrakech-Safi</mat-option>
+                  <mat-option value="Fès-Meknès">Fès-Meknès</mat-option>
+                  <mat-option value="Tanger-Tétouan-Al Hoceïma"
+                    >Tanger-Tétouan-Al Hoceïma</mat-option
+                  >
+                </mat-select>
+              </mat-form-field>
+
+              <button
+                mat-raised-button
+                color="primary"
+                (click)="applyKpiFilters()"
+                class="filter-button"
+              >
+                <mat-icon>filter_list</mat-icon>
+                Filtrer
+              </button>
+
+              <button
+                mat-raised-button
+                color="accent"
+                (click)="clearKpiFilters()"
+                class="filter-button"
+              >
+                <mat-icon>clear</mat-icon>
+                Effacer
+              </button>
+
+              <button
+                mat-raised-button
+                color="warn"
+                (click)="refreshKpiData()"
+                class="filter-button"
+              >
+                <mat-icon>refresh</mat-icon>
+                Actualiser
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+          
+
+            <!-- KPI 3: Finalisation des Rapports -->
+            <mat-card class="kpi-card">
+              <mat-card-header>
+                <mat-card-title>{{
+                  "KPI.REPORT_COMPLETION" | translate
+                }}</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="chart-container">
+                  <canvas id="kpiReportChart"></canvas>
+                </div>
+                <div class="kpi-stats" *ngIf="kpiReportData.length > 0">
+                  <div class="stat-item">
+                    <div class="stat-value">
+                      {{ getAverageCompletionRate() }}%
+                    </div>
+                    <div class="stat-label">Taux Moyen</div>
+                  </div>
+                  <div class="stat-item">
+                    <div class="stat-value">
+                      {{ getTotalCompletedReports() }}
+                    </div>
+                    <div class="stat-label">Rapports Complétés</div>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+        
+        </div>
+      </div>
+
+      <!-- Section KPIs Visites -->
+      <div class="kpi-section" *ngIf="!isConsultant">
+        <h2 class="section-title">
+          <mat-icon>storefront</mat-icon>
+          KPIs des Visites
+        </h2>
+        
+        <!-- Filtres KPIs Visites -->
+        <div class="filters-section">
+          <div class="filter-row">
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Enseigne</mat-label>
+              <mat-select [(value)]="selectedVisitEnseigne" (selectionChange)="onVisitEnseigneChange()">
+                <mat-option *ngFor="let enseigne of visitEnseignes" [value]="enseigne">
+                  {{ enseigne }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Marque</mat-label>
+              <mat-select [(value)]="selectedVisitMarque" (selectionChange)="onVisitMarqueChange()">
+                <mat-option *ngFor="let marque of visitMarques" [value]="marque">
+                  {{ marque }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Région</mat-label>
+              <mat-select [(value)]="selectedVisitRegion" (selectionChange)="onVisitRegionChange()">
+                <mat-option *ngFor="let region of visitRegions" [value]="region">
+                  {{ region }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Merchandiser</mat-label>
+              <mat-select [(value)]="selectedVisitMerchandiser" (selectionChange)="onVisitMerchandiserChange()">
+                <mat-option *ngFor="let merch of visitMerchandisers" [value]="merch.value">
+                  {{ merch.label }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" (click)="applyVisitKpiFilters()">
+              <mat-icon>search</mat-icon>
+              Appliquer
+            </button>
+
+            <button mat-button (click)="clearVisitKpiFilters()">
+              <mat-icon>clear</mat-icon>
+              Effacer
+            </button>
+          </div>
+        </div>
+
+        <!-- Cartes de statistiques KPIs Visites -->
+        <div class="kpi-cards" *ngIf="visitKpiData">
+          <mat-card class="stat-card">
+            <div class="text-content">
+              <mat-icon class="stat-icon">storefront</mat-icon>
+              <span class="stat-label">Total Visites</span>
+              <h2>{{ visitKpiData.totalVisits }}</h2>
+            </div>
+          </mat-card>
+
+          <mat-card class="stat-card">
+            <div class="text-content">
+              <mat-icon class="stat-icon">check_circle</mat-icon>
+              <span class="stat-label">Visites Complétées</span>
+              <h2>{{ visitKpiData.completedVisits }}</h2>
+            </div>
+          </mat-card>
+
+          <mat-card class="stat-card">
+            <div class="text-content">
+              <mat-icon class="stat-icon">trending_up</mat-icon>
+              <span class="stat-label">Taux de Réalisation</span>
+              <h2 [style.color]="getVisitCompletionColor(visitKpiData.completionRate)">
+                {{ visitKpiData.completionRate }}%
+              </h2>
+            </div>
+          </mat-card>
+
+          <mat-card class="stat-card">
+            <div class="text-content">
+              <mat-icon class="stat-icon">view_module</mat-icon>
+              <span class="stat-label">Facing Moyen</span>
+              <h2>{{ visitKpiData.averageFacingCount }}</h2>
+            </div>
+          </mat-card>
+
+          <mat-card class="stat-card">
+            <div class="text-content">
+              <mat-icon class="stat-icon">attach_money</mat-icon>
+              <span class="stat-label">Précision Prix</span>
+              <h2 [style.color]="getPriceAccuracyStatus(visitKpiData.priceAccuracyRate) === 'excellent' ? '#4CAF50' : getPriceAccuracyStatus(visitKpiData.priceAccuracyRate) === 'good' ? '#FF9800' : '#F44336'">
+                {{ visitKpiData.priceAccuracyRate }}%
+              </h2>
+            </div>
+          </mat-card>
+
+          <mat-card class="stat-card">
+            <div class="text-content">
+              <mat-icon class="stat-icon">inventory</mat-icon>
+              <span class="stat-label">Précision Stock</span>
+              <h2 [style.color]="getStockAccuracyStatus(visitKpiData.stockAccuracyRate) === 'excellent' ? '#4CAF50' : getStockAccuracyStatus(visitKpiData.stockAccuracyRate) === 'good' ? '#FF9800' : '#F44336'">
+                {{ visitKpiData.stockAccuracyRate }}%
+              </h2>
+            </div>
+          </mat-card>
+        </div>
+
+        <!-- Graphiques et tableaux KPIs Visites -->
+        <div class="charts-section" *ngIf="visitKpiData">
+          <div class="chart-row">
+            <!-- Graphique des visites par enseigne -->
+            <mat-card class="chart-card">
+              <mat-card-header>
+                <mat-card-title>Visites par Enseigne</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="chart-container">
+                  <canvas id="visitEnseigneChart"></canvas>
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <!-- Graphique des visites par marque -->
+            <mat-card class="chart-card">
+              <mat-card-header>
+                <mat-card-title>Visites par Marque</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="chart-container">
+                  <canvas id="visitMarqueChart"></canvas>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+
+          <div class="chart-row">
+            <!-- Graphique des visites par statut -->
+            <mat-card class="chart-card">
+              <mat-card-header>
+                <mat-card-title>Visites par Statut</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="chart-container">
+                  <canvas id="visitStatusChart"></canvas>
+                </div>
+              </mat-card-content>
+            </mat-card>
+
+            <!-- Graphique des facing -->
+            <mat-card class="chart-card">
+              <mat-card-header>
+                <mat-card-title>Distribution des Facing</mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="chart-container">
+                  <canvas id="visitFacingChart"></canvas>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+
+          <!-- Tableau des merchandisers -->
+          <mat-card class="table-card">
+            <mat-card-header>
+              <mat-card-title>Performance par Merchandiser</mat-card-title>
+              <div class="card-actions">
+                <button mat-icon-button (click)="exportVisitKpisToExcel()" matTooltip="Exporter en Excel">
+                  <mat-icon>file_download</mat-icon>
+                </button>
+                <button mat-icon-button (click)="exportVisitKpisToPDF()" matTooltip="Exporter en PDF">
+                  <mat-icon>picture_as_pdf</mat-icon>
+                </button>
+              </div>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="table-container">
+                <table mat-table [dataSource]="visitKpiData.visitsByMerchandiser" class="kpi-table">
+                  <ng-container matColumnDef="merchandiserName">
+                    <th mat-header-cell *matHeaderCellDef>Merchandiser</th>
+                    <td mat-cell *matCellDef="let element">{{ element.merchandiserName }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="region">
+                    <th mat-header-cell *matHeaderCellDef>Région</th>
+                    <td mat-cell *matCellDef="let element">{{ element.region }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="totalVisits">
+                    <th mat-header-cell *matHeaderCellDef>Total Visites</th>
+                    <td mat-cell *matCellDef="let element">{{ element.totalVisits }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="completionRate">
+                    <th mat-header-cell *matHeaderCellDef>Taux Réalisation</th>
+                    <td mat-cell *matCellDef="let element">
+                      <span [style.color]="getVisitCompletionColor(element.completionRate)">
+                        {{ element.completionRate }}%
+                      </span>
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="averageFacingCount">
+                    <th mat-header-cell *matHeaderCellDef>Facing Moyen</th>
+                    <td mat-cell *matCellDef="let element">{{ element.averageFacingCount }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="priceAccuracyRate">
+                    <th mat-header-cell *matHeaderCellDef>Précision Prix</th>
+                    <td mat-cell *matCellDef="let element">
+                      <span [style.color]="getPriceAccuracyStatus(element.priceAccuracyRate) === 'excellent' ? '#4CAF50' : getPriceAccuracyStatus(element.priceAccuracyRate) === 'good' ? '#FF9800' : '#F44336'">
+                        {{ element.priceAccuracyRate }}%
+                      </span>
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="stockAccuracyRate">
+                    <th mat-header-cell *matHeaderCellDef>Précision Stock</th>
+                    <td mat-cell *matCellDef="let element">
+                      <span [style.color]="getStockAccuracyStatus(element.stockAccuracyRate) === 'excellent' ? '#4CAF50' : getStockAccuracyStatus(element.stockAccuracyRate) === 'good' ? '#FF9800' : '#F44336'">
+                        {{ element.stockAccuracyRate }}%
+                      </span>
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="averageVisitDuration">
+                    <th mat-header-cell *matHeaderCellDef>Durée Moyenne</th>
+                    <td mat-cell *matCellDef="let element">{{ element.averageVisitDuration }}h</td>
+                  </ng-container>
+
+                  <tr mat-header-row *matHeaderRowDef="['merchandiserName', 'region', 'totalVisits', 'completionRate', 'averageFacingCount', 'priceAccuracyRate', 'stockAccuracyRate', 'averageVisitDuration']"></tr>
+                  <tr mat-row *matRowDef="let row; columns: ['merchandiserName', 'region', 'totalVisits', 'completionRate', 'averageFacingCount', 'priceAccuracyRate', 'stockAccuracyRate', 'averageVisitDuration'];"></tr>
+                </table>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Tableau des magasins les plus visités -->
+          <mat-card class="table-card">
+            <mat-card-header>
+              <mat-card-title>Magasins les Plus Visités</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="table-container">
+                <table mat-table [dataSource]="visitKpiData.mostVisitedStores" class="kpi-table">
+                  <ng-container matColumnDef="storeName">
+                    <th mat-header-cell *matHeaderCellDef>Magasin</th>
+                    <td mat-cell *matCellDef="let element">{{ element.storeName }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="enseigne">
+                    <th mat-header-cell *matHeaderCellDef>Enseigne</th>
+                    <td mat-cell *matCellDef="let element">{{ element.enseigne }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="region">
+                    <th mat-header-cell *matHeaderCellDef>Région</th>
+                    <td mat-cell *matCellDef="let element">{{ element.region }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="totalVisits">
+                    <th mat-header-cell *matHeaderCellDef>Total Visites</th>
+                    <td mat-cell *matCellDef="let element">{{ element.totalVisits }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="completionRate">
+                    <th mat-header-cell *matHeaderCellDef>Taux Réalisation</th>
+                    <td mat-cell *matCellDef="let element">
+                      <span [style.color]="getVisitCompletionColor(element.completionRate)">
+                        {{ element.completionRate }}%
+                      </span>
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="averageFacingCount">
+                    <th mat-header-cell *matHeaderCellDef>Facing Moyen</th>
+                    <td mat-cell *matCellDef="let element">{{ element.averageFacingCount }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="lastVisitDate">
+                    <th mat-header-cell *matHeaderCellDef>Dernière Visite</th>
+                    <td mat-cell *matCellDef="let element">{{ element.lastVisitDate }}</td>
+                  </ng-container>
+
+                  <tr mat-header-row *matHeaderRowDef="['storeName', 'enseigne', 'region', 'totalVisits', 'completionRate', 'averageFacingCount', 'lastVisitDate']"></tr>
+                  <tr mat-row *matRowDef="let row; columns: ['storeName', 'enseigne', 'region', 'totalVisits', 'completionRate', 'averageFacingCount', 'lastVisitDate'];"></tr>
+                </table>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Indicateur de chargement -->
+        <div class="loading-container" *ngIf="visitKpiLoading">
+          <mat-spinner diameter="50"></mat-spinner>
+          <p>Chargement des KPIs des visites...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
